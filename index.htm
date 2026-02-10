@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="no">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Portefølje</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- Hovedramme (hvit flate som i bildet) -->
+  <div class="canvas">
+
+    <!-- Topp-bånd (rød "kapsel") -->
+    <header class="top-pill">
+      <h1>Portefølje</h1>
+    </header>
+
+    <!-- Venstre kolonne: Personinfo -->
+    <aside class="sidebar">
+      <!-- Avatar (sirkel med "silhuett") -->
+      <div class="avatar" aria-label="Profilbilde"></div>
+
+      <h2 class="sidebar-title">Personinfo</h2>
+
+      <p class="sidebar-text">
+        Lorem ipsum dolor sit amet et delectus accommodare his consul copiosae
+        legendos at vix ad putent delectus delicata usu.
+      </p>
+
+      <!-- Login-knapp med Batman-logo (klikkbar) -->
+      <button class="login-btn" type="button" onclick="login()">
+        <span class="login-label">Logg inn</span>
+
+        <!-- Batman-logo som SVG (bevarer samme stil uansett hover) -->
+        <span class="batman-badge" aria-hidden="true">
+          <svg viewBox="0 0 220 140" width="78" height="52" role="img" focusable="false">
+            <!-- Oval bakgrunn -->
+            <ellipse cx="110" cy="70" rx="100" ry="55" fill="#000000"/>
+            <ellipse cx="110" cy="70" rx="93" ry="48" fill="#F2D300"/>
+
+            <!-- Enkel bat-silhuett (stiliserte vinger) -->
+            <path fill="#000000" d="
+              M110 30
+              C104 24, 94 22, 85 24
+              C90 34, 86 42, 76 44
+              C72 37, 60 36, 52 40
+              C60 48, 58 58, 46 62
+              C44 58, 36 58, 30 62
+              C40 72, 46 88, 58 96
+              C66 100, 74 100, 82 96
+              C88 92, 92 86, 96 80
+              C100 88, 104 94, 110 98
+              C116 94, 120 88, 124 80
+              C128 86, 132 92, 138 96
+              C146 100, 154 100, 162 96
+              C174 88, 180 72, 190 62
+              C184 58, 176 58, 174 62
+              C162 58, 160 48, 168 40
+              C160 36, 148 37, 144 44
+              C134 42, 130 34, 135 24
+              C126 22, 116 24, 110 30
+              Z" />
+          </svg>
+        </span>
+      </button>
+    </aside>
+
+    <!-- Midt/høyre område: kort + logo i midten -->
+    <main class="content">
+      <section class="card card-left">
+        <h3>CV</h3>
+        <p>
+          Lorem ipsum dolor sit amet et delectus accommodare his consul copiosae
+          legendos at vix ad putent delectus delicata usu. Vidit dissentiet eos cu eum
+          an brute copiosae hendrerit.
+        </p>
+      </section>
+
+      <!-- Midt-logo (som i bildet: Batman + tekst "Logo") -->
+      <div class="mid-logo">
+        <div class="mid-logo-svg" aria-hidden="true">
+          <!-- Bruker samme emblem-stil som knappen, litt større -->
+          <svg viewBox="0 0 220 140" width="100" height="66" role="img" focusable="false">
+            <ellipse cx="110" cy="70" rx="100" ry="55" fill="#000000"/>
+            <ellipse cx="110" cy="70" rx="93" ry="48" fill="#F2D300"/>
+            <path fill="#000000" d="
+              M110 30
+              C104 24, 94 22, 85 24
+              C90 34, 86 42, 76 44
+              C72 37, 60 36, 52 40
+              C60 48, 58 58, 46 62
+              C44 58, 36 58, 30 62
+              C40 72, 46 88, 58 96
+              C66 100, 74 100, 82 96
+              C88 92, 92 86, 96 80
+              C100 88, 104 94, 110 98
+              C116 94, 120 88, 124 80
+              C128 86, 132 92, 138 96
+              C146 100, 154 100, 162 96
+              C174 88, 180 72, 190 62
+              C184 58, 176 58, 174 62
+              C162 58, 160 48, 168 40
+              C160 36, 148 37, 144 44
+              C134 42, 130 34, 135 24
+              C126 22, 116 24, 110 30
+              Z" />
+          </svg>
+        </div>
+        <div class="mid-logo-text">Logo</div>
+      </div>
+
+      <section class="card card-right">
+        <h3>Prosjekter</h3>
+        <p>
+          Lorem ipsum dolor sit amet et delectus accommodare his consul copiosae
+          legendos at vix ad putent delectus delicata usu. Vidit dissentiet eos cu eum
+          an brute copiosae hendrerit.
+        </p>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
