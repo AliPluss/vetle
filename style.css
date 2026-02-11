@@ -1,209 +1,452 @@
 /* =========================
-   Grunnstil (som i bildet)
+   Base
    ========================= */
-* { box-sizing: border-box; }
+*{ box-sizing:border-box; }
 
 body{
-  margin: 0;
-  background: #1f1f1f;            /* mørk omgivelse som IDE-bakgrunn */
+  margin:0;
+  background:#1f1f1f;
   font-family: Georgia, "Times New Roman", serif;
 }
 
-/* Hvit flate (canvas) */
 .canvas{
-  width: min(1100px, 92vw);
-  height: min(720px, 86vh);
-  margin: 48px auto;
-  background: #ffffff;
-  position: relative;
-  border-radius: 6px;
-  box-shadow: 0 18px 45px rgba(0,0,0,.35);
-  overflow: hidden;
+  width:min(1100px, 92vw);
+  height:min(720px, 86vh);
+  margin:48px auto;
+  background:#ffffff;
+  position:relative;
+  border-radius:6px;
+  box-shadow:0 18px 45px rgba(0,0,0,.35);
+  overflow:visible;
 }
 
 /* =========================
-   Topp-pille (rød kapsel)
+   Header bar + navbar (merged look)
    ========================= */
-.top-pill{
-  position: absolute;
-  top: 28px;
-  left: 260px;                 
-  right: 70px;
-  height: 110px;
-  background: #b44b4b;           
-  border-radius: 70px;
-  box-shadow: 10px 12px 0 rgba(0,0,0,.12);
-  display: grid;
-  place-items: center;
+.headerbar{
+  position:absolute;
+  top:55px;
+  left:55px;
+  right:55px;
+  height:78px;
+  background:#b44b4b;
+ 
+  border-radius: 28px 28px 0 0;
+  box-shadow:10px 12px 0 rgba(0,0,0,.12);
+  display:flex;
+  align-items:center;
 }
 
-.top-pill h1{
-  margin: 0;
-  font-family: Arial, sans-serif; 
-  font-weight: 500;
-  font-size: 48px;
-  color: #111;
+.navbar{
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 22px;
+  gap:18px;
+}
+
+.nav-login{
+  border:0;
+  background: rgba(255,255,255,.28);
+  padding:10px 14px;
+  border-radius:16px;
+  font-family: Arial, sans-serif;
+  font-size:14px;
+  cursor:pointer;
+  transition: transform .15s ease, filter .15s ease, background .15s ease;
+}
+.nav-login:hover{
+  transform: translateY(-1px);
+  filter: drop-shadow(0 10px 14px rgba(0,0,0,.18));
+  background: rgba(255,255,255,.36);
+}
+.nav-login:active{ transform: translateY(0px) scale(.99); }
+
+.brand{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  text-decoration:none;
+  color:#111;
+  font-family: Arial, sans-serif;
+}
+
+.brand-text{
+  font-size:22px;
+  font-weight:700;
+  letter-spacing:.2px;
+}
+
+.brand-icon{
+  display:inline-grid;
+  place-items:center;
+  width:34px;
+  height:34px;
+  border-radius:12px;
+  background: rgba(0,0,0,.08);
+}
+
+.bat-logo{
+  color:#111;
+  transform: scaleX(-1);
+}
+
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:18px;
+  font-family: Arial, sans-serif;
+}
+
+.nav-link{
+  text-decoration:none;
+  color:#111;
+  font-size:16px;
+  padding:10px 12px;
+  border-radius:14px;
+  transition: transform .15s ease, background .15s ease;
+}
+
+.nav-link:hover{
+  background: rgba(255,255,255,.25);
+  transform: translateY(-1px);
+}
+
+.nav-link.active{
+  background: rgba(255,255,255,.35);
+  box-shadow:0 10px 18px rgba(0,0,0,.14);
 }
 
 
+.nav-right{
+  margin-left:auto;
+  display:flex;
+  align-items:center;
+  gap:16px;
+}
+
+.login-label{ display:inline-block; }
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  text-decoration:none;
+  color:#000;
+}
+
+.batman-badge{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  background: rgba(255,255,255,.18);
+  border-radius:16px;
+  padding:6px 8px;
+}
+
+.batman-badge svg{
+  display:block;
+  transform: scaleX(-1);
+}
+
+/* =========================
+   Sidebar (connected to header)
+   ========================= */
 .sidebar{
-  position: absolute;
-  top: 55px;
-  left: 55px;
-  width: 220px;
-  height: 560px;
-  background: #b44b4b;
-  border-radius: 28px;
-  box-shadow: 10px 12px 0 rgba(0,0,0,.12);
-  padding: 22px 18px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
+  position:absolute;
+  top:133px; /* 55 + 78 */
+  left:55px;
+  width:220px;
+  bottom:55px;
+  background:#b44b4b;
+  border-radius:0 0 28px 28px;
+  box-shadow:10px 12px 0 rgba(0,0,0,.12);
+  padding:18px 18px 20px;
+  overflow:auto;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
 }
+
+.sidebar-sections{ width:100%; }
+
+.quick{
+  margin-top:12px;
+  width:100%;
+  background: rgba(255,255,255,.22);
+  border-radius:16px;
+  padding:10px 12px;
+}
+
+.quick-row{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  font-family: Arial, sans-serif;
+  font-size:12px;
+  padding:6px 0;
+  border-bottom:1px solid rgba(0,0,0,.08);
+}
+.quick-row:last-child{ border-bottom:0; }
+.quick-k{ opacity:.85; }
+.quick-v{ font-weight:700; }
 
 
 .avatar{
-  width: 145px;
-  height: 145px;
-  border-radius: 50%;
-  background: #ffffff;
-  border: 6px solid #000;
-  position: relative;
-  overflow: hidden;
+  width:145px;
+  height:145px;
+  border-radius:50%;
+  background:#ffffff;
+  border:6px solid #000;
+  position:relative;
+  overflow:hidden;
 }
-
-
 .avatar::before{
   content:"";
   position:absolute;
-  inset: 18px 22px 22px 22px;
+  inset:18px 22px 22px 22px;
   background:#000;
-  border-radius: 70px 70px 60px 60px;
+  border-radius:70px 70px 60px 60px;
 }
 .avatar::after{
   content:"";
   position:absolute;
-  left: 50%;
-  top: 30px;
-  width: 62px;
-  height: 62px;
+  left:50%;
+  top:30px;
+  width:62px;
+  height:62px;
   background:#000;
-  border-radius: 50%;
-  transform: translateX(-50%);
+  border-radius:50%;
+  transform:translateX(-50%);
 }
 
 .sidebar-title{
-  margin: 6px 0 0;
-  font-family: Georgia, "Times New Roman", serif;
-  font-weight: 500;
-  font-size: 32px;
-  color: #000;
+  margin:6px 0 0;
+  font-weight:500;
+  font-size:32px;
+  color:#000;
 }
 
 .sidebar-text{
-  margin: 8px 0 0;
-  font-size: 22px;
-  line-height: 1.25;
-  color: #000;
-  text-align: left;
-  padding: 0 6px;
+  margin:8px 0 0;
+  font-size:22px;
+  line-height:1.25;
+  color:#000;
+  text-align:left;
+  padding:0 6px;
 }
+
 
 /* =========================
-   Login-knapp (Batman)
+   View + pages (smooth transitions)
    ========================= */
-.login-btn{
-  margin-top: auto; 
-  width: 100%;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-  padding: 10px 8px 14px;
-  border-radius: 18px;
-  display: grid;
-  place-items: center;
-  gap: 8px;
-  transition: transform .15s ease, filter .15s ease;
+.view{
+  position:absolute;
+  top:155px; /* below headerbar */
+  left:315px;
+  right:55px;
+  bottom:55px;
+  overflow:auto;
 }
 
+.page{
+  display:none;
+  opacity:0;
+  transform: translateX(18px);
+}
 
-.login-label{
+.page.active{
+  display:block;
+  opacity:1;
+  transform: translateX(0);
+  animation: fadeSlide .28s ease;
+}
+
+@keyframes fadeSlide{
+  from{ opacity:0; transform: translateX(18px); }
+  to{ opacity:1; transform: translateX(0); }
+}
+
+.page h2{
+  margin:0 0 14px;
+  font-size:30px;
+  font-weight:500;
+  text-align:left;
+}
+
+/* Home layout: text left, image right */
+.hero{
+  height:100%;
+  display:grid;
+  grid-template-columns: 1.15fr .85fr;
+  gap:24px;
+  align-items:start;
+}
+
+.hero-text p{
+  margin:0 0 12px;
+  font-size:16px;
+  line-height:1.35;
+  color:#111;
+}
+
+.hero-media{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+}
+
+.hero-photo{
+  width:240px;
+  height:240px;
+  border-radius:18px;
+  background:#d9d9d9;
+  box-shadow:0 10px 18px rgba(0,0,0,.18);
+  border:4px solid rgba(0,0,0,.15);
+}
+
+.hero-caption{
   font-family: Arial, sans-serif;
-  font-size: 16px;
-  letter-spacing: .3px;
-  color: #111;
+  font-size:13px;
+  color:#111;
 }
 
-
-.batman-badge{
-  display: inline-grid;
-  place-items: center;
-  width: 110px;
-  height: 76px;
+/* Generic blocks */
+.panel{
+  background:#d9d9d9;
+  border-radius:10px;
+  padding:18px 18px;
+  box-shadow:0 10px 18px rgba(0,0,0,.18);
 }
 
-
-.login-btn:hover{
-  transform: translateY(-1px);
-  filter: drop-shadow(0 10px 14px rgba(0,0,0,.22));
-  color: #343333;
-}
-.login-btn:active{
-  transform: translateY(0px) scale(.99);
-  color: #1f1f1f;
+.page-grid{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:16px;
 }
 
-
-.content{
-  position: absolute;
-  top: 210px;
-  left: 315px;
-  right: 70px;
-  bottom: 70px;
-  display: grid;
-  grid-template-columns: 1fr 120px 1fr;
-  align-items: start;
-  column-gap: 50px;
+.panel h3{
+  margin:0 0 10px;
+  font-size:18px;
+  font-weight:600;
+  font-family: Arial, sans-serif;
 }
 
+.panel ul{
+  margin:0;
+  padding-left:18px;
+}
+
+.panel li{
+  margin:0 0 8px;
+  font-size:15px;
+}
+
+.cards{
+  display:grid;
+  grid-template-columns: 1fr;
+  gap:14px;
+}
 
 .card{
-  background: #d9d9d9;
-  border-radius: 8px;
-  padding: 18px 22px;
-  height: 430px;
-  box-shadow: 0 10px 18px rgba(0,0,0,.18);
+  background:#d9d9d9;
+  border-radius:10px;
+  padding:16px 18px;
+  box-shadow:0 10px 18px rgba(0,0,0,.18);
 }
 
 .card h3{
-  margin: 0 0 10px;
-  font-size: 30px;
-  font-weight: 500;
-  text-align: center;
+  margin:0 0 8px;
+  font-size:18px;
+  font-weight:600;
+  font-family: Arial, sans-serif;
 }
 
 .card p{
-  margin: 0;
-  font-size: 16px;
-  line-height: 1.22;
-  color: #111;
+  margin:0;
+  font-size:15px;
+  line-height:1.3;
 }
 
-.mid-logo{
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  padding-top: 16px;
+.contact-form{
+  display:grid;
+  gap:12px;
 }
-.mid-logo-text{
+
+.contact-form label{
+  display:grid;
+  gap:6px;
   font-family: Arial, sans-serif;
-  font-size: 14px;
-  color: #111;
+  font-size:14px;
+}
+
+.contact-form input,
+.contact-form textarea{
+  width:100%;
+  border:1px solid rgba(0,0,0,.18);
+  border-radius:10px;
+  padding:10px 12px;
+  font-family: Arial, sans-serif;
+  font-size:14px;
+  outline:none;
+}
+
+.primary{
+  justify-self:start;
+  border:0;
+  border-radius:12px;
+  padding:10px 14px;
+  cursor:pointer;
+  font-family: Arial, sans-serif;
+  background:#111;
+  color:#fff;
+  transition: transform .15s ease, filter .15s ease;
+}
+
+.primary:hover{
+  transform: translateY(-1px);
+  filter: drop-shadow(0 10px 14px rgba(0,0,0,.22));
+}
+
+.primary:active{ transform: translateY(0px) scale(.99); }
+
+@media (max-width: 920px){
+  .headerbar{ left:55px; right:55px; }
+  .sidebar{ display:none; }
+  .view{ left:55px; right:55px; top:155px; }
 }
 
 
-.mid-logo-svg{
-  transform: translateY(6px);
+.filterbar{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:16px;
+}
+
+.chip{
+  border:0;
+  cursor:pointer;
+  padding:8px 12px;
+  border-radius:999px;
+  background: rgba(0,0,0,.08);
+  font-family: Arial, sans-serif;
+  font-size:13px;
+  transition: transform .12s ease, filter .12s ease, background .12s ease;
+}
+.chip:hover{
+  transform: translateY(-1px);
+  filter: drop-shadow(0 10px 12px rgba(0,0,0,.12));
+}
+.chip.is-active{
+  background: rgba(255,255,255,.35);
+}
+
+.section-subtitle{
+  margin:18px 0 10px;
+  font-size:22px;
 }

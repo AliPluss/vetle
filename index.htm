@@ -3,122 +3,373 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Portefølje</title>
+  <title>Portefolje</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 
 <body>
-  <!-- Hovedramme (hvit flate som i bildet) -->
   <div class="canvas">
 
-    <!-- Topp-bånd (rød "kapsel") -->
-    <header class="top-pill">
-      <h1>Portefølje</h1>
+    <!-- Header bar (merged visually with Personinfo) -->
+    <header class="headerbar" role="banner">
+      <nav class="navbar" aria-label="Hovednavigasjon">
+        <a class="brand" href="#home" aria-label="Ga til forsiden">
+          <span class="brand-text">Vetle</span>
+          <span class="batman-badge" aria-hidden="true">
+            <svg viewBox="0 0 220 140" width="78" height="52" role="img" focusable="false" aria-hidden="true">
+              <ellipse cx="110" cy="70" rx="100" ry="55" fill="#000000"/>
+              <ellipse cx="110" cy="70" rx="93" ry="48" fill="#F2D300"/>
+              <path fill="#000000" d="
+                M110 30
+                C104 24, 94 22, 85 24
+                C90 34, 86 42, 76 44
+                C72 37, 60 36, 52 40
+                C60 48, 58 58, 46 62
+                C44 58, 36 58, 30 62
+                C40 72, 46 88, 58 96
+                C66 100, 74 100, 82 96
+                C88 92, 92 86, 96 80
+                C100 88, 104 94, 110 98
+                C116 94, 120 88, 124 80
+                C128 86, 132 92, 138 96
+                C146 100, 154 100, 162 96
+                C174 88, 180 72, 190 62
+                C184 58, 176 58, 174 62
+                C162 58, 160 48, 168 40
+                C160 36, 148 37, 144 44
+                C134 42, 130 34, 135 24
+                C126 22, 116 24, 110 30
+                Z" />
+            </svg>
+          </span>
+        </a>
+
+        <div class="nav-right">
+          <div class="nav-links">
+          <a class="nav-link" href="#home" data-route="home">Hjem</a>
+          <a class="nav-link" href="#cv" data-route="cv">CV</a>
+          <a class="nav-link" href="#prosjekter" data-route="prosjekter">Prosjekter</a>
+          <a class="nav-link" href="#kontakt" data-route="kontakt">Kontakt</a>
+        </div>
+          <button class="nav-login" type="button" onclick="login()">
+            <span class="login-label">Logg inn</span>
+          </button>
+        </div>
+</nav>
     </header>
 
-    <!-- Venstre kolonne: Personinfo -->
+    <!-- Person info (connected to header bar) -->
     <aside class="sidebar">
-      <!-- Avatar (sirkel med "silhuett") -->
       <div class="avatar" aria-label="Profilbilde"></div>
-
       <h2 class="sidebar-title">Personinfo</h2>
 
-      <p class="sidebar-text">
-        Lorem ipsum dolor sit amet et delectus accommodare his consul copiosae
-        legendos at vix ad putent delectus delicata usu.
-      </p>
+      <div class="sidebar-sections">
+        <p class="sidebar-text">
+          Skriv en kort introduksjon her: hvem du er, hva du jobber med, og hva du søker.
+        </p>
 
-      <!-- Login-knapp med Batman-logo (klikkbar) -->
-      <button class="login-btn" type="button" onclick="login()">
-        <span class="login-label">Logg inn</span>
-
-        <!-- Batman-logo som SVG (bevarer samme stil uansett hover) -->
-        <span class="batman-badge" aria-hidden="true">
-          <svg viewBox="0 0 220 140" width="78" height="52" role="img" focusable="false">
-            <!-- Oval bakgrunn -->
-            <ellipse cx="110" cy="70" rx="100" ry="55" fill="#000000"/>
-            <ellipse cx="110" cy="70" rx="93" ry="48" fill="#F2D300"/>
-
-            <!-- Enkel bat-silhuett (stiliserte vinger) -->
-            <path fill="#000000" d="
-              M110 30
-              C104 24, 94 22, 85 24
-              C90 34, 86 42, 76 44
-              C72 37, 60 36, 52 40
-              C60 48, 58 58, 46 62
-              C44 58, 36 58, 30 62
-              C40 72, 46 88, 58 96
-              C66 100, 74 100, 82 96
-              C88 92, 92 86, 96 80
-              C100 88, 104 94, 110 98
-              C116 94, 120 88, 124 80
-              C128 86, 132 92, 138 96
-              C146 100, 154 100, 162 96
-              C174 88, 180 72, 190 62
-              C184 58, 176 58, 174 62
-              C162 58, 160 48, 168 40
-              C160 36, 148 37, 144 44
-              C134 42, 130 34, 135 24
-              C126 22, 116 24, 110 30
-              Z" />
-          </svg>
-        </span>
-      </button>
+        <div class="quick">
+          <div class="quick-row"><span class="quick-k">Sted</span><span class="quick-v">Oslo</span></div>
+          <div class="quick-row"><span class="quick-k">Rolle</span><span class="quick-v">Frontend / Web</span></div>
+          <div class="quick-row"><span class="quick-k">E-post</span><span class="quick-v">navn@epost.no</span></div>
+        </div>
+      </div>
     </aside>
 
-    <!-- Midt/høyre område: kort + logo i midten -->
-    <main class="content">
-      <section class="card card-left">
-        <h3>CV</h3>
-        <p>
-          Lorem ipsum dolor sit amet et delectus accommodare his consul copiosae
-          legendos at vix ad putent delectus delicata usu. Vidit dissentiet eos cu eum
-          an brute copiosae hendrerit.
-        </p>
+    <main class="view" role="main">
+      <!-- HOME -->
+      <section class="page active" data-page="home">
+        <div class="hero">
+          <div class="hero-text">
+            <h2>Om meg</h2>
+            <p>
+              Her kan du skrive en litt lengre tekst om deg selv: erfaring, interesser, hva du liker å bygge,
+              og hvilke typer oppdrag/roller du ser etter.
+            </p>
+            <p>
+              Legg gjerne til høydepunkter som: 1–2 store prosjekter, teknologier du bruker mest, og hva som skiller deg ut.
+            </p>
+
+            <div class="page-grid">
+              <div class="panel">
+                <h3>Kjernekompetanse</h3>
+                <ul>
+                  <li>HTML / CSS / JavaScript</li>
+                  <li>React / Next.js (om relevant)</li>
+                  <li>UI/UX og responsivt design</li>
+                  <li>Git, testing, deploy</li>
+                </ul>
+              </div>
+
+              <div class="panel">
+                <h3>Fokus akkurat nå</h3>
+                <ul>
+                  <li>Bygge solide porteføljesider</li>
+                  <li>Ryddig struktur og tilgjengelighet</li>
+                  <li>Ytelse og gode animasjoner</li>
+                  <li>Dokumentasjon</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-media">
+            <div class="hero-photo" aria-label="Bilde av personen (legg inn ditt eget)"></div>
+            <div class="hero-caption">Bytt ut boksen med et ekte bilde når du er klar.</div>
+
+            <div class="cards">
+              <div class="card">
+                <h3>Høydepunkt</h3>
+                <p>Plass til et kort “elevator pitch” eller en prestasjon du vil fremheve.</p>
+              </div>
+              <div class="card">
+                <h3>Tilgjengelighet</h3>
+                <p>F.eks. “Åpen for internship / deltidsjobb / freelance” + ønsket periode.</p>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
-      <!-- Midt-logo (som i bildet: Batman + tekst "Logo") -->
-      <div class="mid-logo">
-        <div class="mid-logo-svg" aria-hidden="true">
-          <!-- Bruker samme emblem-stil som knappen, litt større -->
-          <svg viewBox="0 0 220 140" width="100" height="66" role="img" focusable="false">
-            <ellipse cx="110" cy="70" rx="100" ry="55" fill="#000000"/>
-            <ellipse cx="110" cy="70" rx="93" ry="48" fill="#F2D300"/>
-            <path fill="#000000" d="
-              M110 30
-              C104 24, 94 22, 85 24
-              C90 34, 86 42, 76 44
-              C72 37, 60 36, 52 40
-              C60 48, 58 58, 46 62
-              C44 58, 36 58, 30 62
-              C40 72, 46 88, 58 96
-              C66 100, 74 100, 82 96
-              C88 92, 92 86, 96 80
-              C100 88, 104 94, 110 98
-              C116 94, 120 88, 124 80
-              C128 86, 132 92, 138 96
-              C146 100, 154 100, 162 96
-              C174 88, 180 72, 190 62
-              C184 58, 176 58, 174 62
-              C162 58, 160 48, 168 40
-              C160 36, 148 37, 144 44
-              C134 42, 130 34, 135 24
-              C126 22, 116 24, 110 30
-              Z" />
-          </svg>
-        </div>
-        <div class="mid-logo-text">Logo</div>
-      </div>
+      <!-- CV -->
+      <section class="page" data-page="cv">
+        <h2>CV</h2>
 
-      <section class="card card-right">
-        <h3>Prosjekter</h3>
-        <p>
-          Lorem ipsum dolor sit amet et delectus accommodare his consul copiosae
-          legendos at vix ad putent delectus delicata usu. Vidit dissentiet eos cu eum
-          an brute copiosae hendrerit.
-        </p>
+        <div class="page-grid">
+          <div class="panel">
+            <h3>Profil</h3>
+            <ul>
+              <li><strong>Navn:</strong> Vetle</li>
+              <li><strong>Rolle:</strong> (fyll inn)</li>
+              <li><strong>Sted:</strong> (fyll inn)</li>
+              <li><strong>Kontakt:</strong> (telefon / e-post)</li>
+            </ul>
+          </div>
+
+          <div class="panel">
+            <h3>Nøkkelferdigheter</h3>
+            <ul>
+              <li>Frontend: (fyll inn)</li>
+              <li>Backend: (fyll inn)</li>
+              <li>Verktøy: (fyll inn)</li>
+              <li>Språk: (fyll inn)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="cards">
+          <div class="card">
+            <h3>Erfaring</h3>
+            <p>
+              Lag flere “stillinger” her. Eksempel:
+              <br/>• 2024–2026 — Rolle — Selskap (hva du gjorde, tech stack, ansvar)
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Utdanning</h3>
+            <p>
+              Eksempel:
+              <br/>• 2022–2025 — Grad / linje — Skole (relevante fag / prosjekter)
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Sertifiseringer og kurs</h3>
+            <p>Plass til kurs, sertifikater, workshops, hackathons, osv.</p>
+          </div>
+
+          <div class="card">
+            <h3>Prosjekthøydepunkter</h3>
+            <ul>
+              <li><strong>Prosjekt:</strong> (navn) — 1–2 linjer om hva du bygde og hvorfor det er relevant.</li>
+              <li><strong>Prosjekt:</strong> (navn) — tech, rolle, resultat (tall om mulig).</li>
+              <li><strong>Prosjekt:</strong> (navn) — lenke til GitHub / demo.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Språk</h3>
+            <ul>
+              <li>Norsk: (nivå)</li>
+              <li>Engelsk: (nivå)</li>
+              <li>Andre: (nivå)</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Referanser</h3>
+            <p>
+              Valgfritt: “Oppgis ved forespørsel” eller skriv inn 1–2 referanser med rolle og kontaktinfo.
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- PROSJEKTER -->
+      <section class="page" data-page="prosjekter">
+        <h2>Prosjekter</h2>
+
+        <div class="panel filterbar">
+          <strong>Kategorier:</strong>
+          <button class="chip is-active" type="button" data-filter="alle">Alle</button>
+          <button class="chip" type="button" data-filter="frontend">Frontend</button>
+          <button class="chip" type="button" data-filter="backend">Backend</button>
+          <button class="chip" type="button" data-filter="uiux">UI/UX</button>
+          <button class="chip" type="button" data-filter="andre">Andre</button>
+        </div>
+
+        <div class="cards">
+          <div class="card project" data-tags="frontend">
+            <h3>Prosjekt 1 (tittel)</h3>
+            <p>
+              Beskrivelse: hva prosjektet gjør, hva utfordringen var, og hva du leverte.
+              <br/>Tech: HTML/CSS/JS (fyll inn)
+              <br/>Lenke: GitHub / live demo (fyll inn)
+            </p>
+          </div>
+
+          <div class="card project" data-tags="frontend uiux">
+            <h3>Prosjekt 2 (tittel)</h3>
+            <p>
+              Beskrivelse + rolle + resultater.
+              <br/>Tech: (fyll inn)
+              <br/>Lenke: (fyll inn)
+            </p>
+          </div>
+
+          <div class="card project" data-tags="backend">
+            <h3>Prosjekt 3 (tittel)</h3>
+            <p>
+              Plass til flere prosjekter. Du kan kopiere dette kortet så mange ganger du vil.
+            </p>
+          </div>
+        </div>
+
+        <div class="page-grid">
+          <div class="panel">
+            <h3>Hva jeg liker å bygge</h3>
+            <ul>
+              <li>Dashboards og admin-panel</li>
+              <li>Landingssider og porteføljer</li>
+              <li>Små web-apper</li>
+              <li>Integrasjoner / API</li>
+            </ul>
+          </div>
+
+          <div class="panel">
+            <h3>Planlagte prosjekter</h3>
+            <ul>
+              <li>(idé 1)</li>
+              <li>(idé 2)</li>
+              <li>(idé 3)</li>
+              <li>(idé 4)</li>
+            </ul>
+          </div>
+        </div>
+      
+        <h3 class="section-subtitle">Flere prosjekter</h3>
+        <div class="cards">
+          <div class="card project" data-tags="frontend uiux">
+            <h3>Prosjekt 4 (tittel)</h3>
+            <p><strong>Beskrivelse:</strong> (fyll inn) Hva bygde du? Hva var målet?</p>
+            <p><strong>Din rolle:</strong> (fyll inn) Hva gjorde du konkret?</p>
+            <p><strong>Tech:</strong> (fyll inn)</p>
+            <p><strong>Lenker:</strong> GitHub / live demo / Figma (fyll inn)</p>
+          </div>
+
+          <div class="card project" data-tags="backend">
+            <h3>Prosjekt 5 (tittel)</h3>
+            <p><strong>Beskrivelse:</strong> (fyll inn)</p>
+            <p><strong>Tech:</strong> (fyll inn)</p>
+            <p><strong>Resultat:</strong> (fyll inn) Hva lærte du / forbedret?</p>
+            <p><strong>Lenker:</strong> (fyll inn)</p>
+          </div>
+
+          <div class="card project" data-tags="andre">
+            <h3>Prosjekt 6 (tittel)</h3>
+            <p><strong>Beskrivelse:</strong> (fyll inn)</p>
+            <p><strong>Tech:</strong> (fyll inn)</p>
+            <p><strong>Lenker:</strong> (fyll inn)</p>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- KONTAKT -->
+      <section class="page" data-page="kontakt">
+        <h2>Kontakt</h2>
+
+        <div class="page-grid">
+          <div class="panel">
+            <h3>Kontaktinfo</h3>
+            <ul>
+              <li><strong>E-post:</strong> navn@epost.no</li>
+              <li><strong>Telefon:</strong> (fyll inn)</li>
+              <li><strong>Sted:</strong> Oslo (eller fyll inn)</li>
+            </ul>
+            <p><strong>Lenker:</strong> LinkedIn / GitHub / Portfolio (fyll inn)</p>
+          </div>
+
+          <div class="panel">
+            <h3>Tilgjengelighet</h3>
+            <ul>
+              <li>Type rolle: (fast / deltid / frilans)</li>
+              <li>Startdato: (fyll inn)</li>
+              <li>Arbeidssted: (remote / hybrid / on-site)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="page-grid">
+          <div class="panel">
+            
+            <h3>Kontaktinfo</h3>
+            <ul>
+              <li><strong>E-post:</strong> navn@epost.no</li>
+              <li><strong>Telefon:</strong> +47 000 00 000</li>
+              <li><strong>Lokasjon:</strong> Oslo</li>
+              <li><strong>LinkedIn:</strong> (lenke)</li>
+            </ul>
+          </div>
+
+          <div class="panel">
+            <h3>Tilgjengelighet</h3>
+            <ul>
+              <li>Oppstart: (dato)</li>
+              <li>Type: internship / deltid / heltid / freelance</li>
+              <li>Arbeidsform: on-site / hybrid / remote</li>
+              <li>Preferanser: (fyll inn)</li>
+            </ul>
+          </div>
+        </div>
+         <br/>
+        <div class="card">
+          <h3>Send en melding</h3>
+          <form class="contact-form" onsubmit="event.preventDefault(); fakeSend();">
+            <label>
+              Navn
+              <input type="text" placeholder="Ditt navn" required />
+            </label>
+
+            <label>
+              E-post
+              <input type="email" placeholder="din@epost.no" required />
+            </label>
+
+            <label>
+              Melding
+              <textarea rows="5" placeholder="Skriv meldingen din..." required></textarea>
+            </label>
+
+            <button class="primary" type="submit">Send</button>
+          </form>
+        </div>
+         
       </section>
     </main>
+
   </div>
 
   <script src="script.js"></script>
